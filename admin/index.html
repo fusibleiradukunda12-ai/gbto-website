@@ -1,1 +1,33 @@
+backend:
+  name: git-gateway
+  branch: main
 
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+site_url: /
+
+display_url: /
+
+collections:
+  - name: "pages"
+    label: "Website Pages"
+    files:
+      - name: "home"
+        label: "Homepage"
+        file: "content/home.json"
+        fields:
+          - { label: "Website Title", name: "title", widget: "string" }
+          - { label: "Introduction", name: "intro", widget: "text" }
+          - { label: "About GBTo", name: "about", widget: "text" }
+          - { label: "Main Image", name: "image", widget: "image", required: false }
+  - name: "projects"
+    label: "Projects"
+    folder: "content/projects"
+    create: true
+    extension: "json"
+    format: "json"
+    fields:
+      - { label: "Project Name", name: "title", widget: "string" }
+      - { label: "Description", name: "description", widget: "text" }
+      - { label: "Project Photo", name: "image", widget: "image", required: false }
