@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Greening Burundi Together — community-led climate action and sustainable development in Burundi.">
+  <meta name="theme-color" content="#123d2b">
+  <title>Greening Burundi Together | A Greener Future, Together</title>
+  <style>
+    :root {
+      --forest:#123d2b; --green:#24734b; --lime:#c7df75; --cream:#f7f8f2;
+      --ink:#17251d; --muted:#617067; --white:#fff; --line:#e4e9e1;
+      --shadow:0 18px 50px rgba(15,45,30,.12);
+    }
+    *{box-sizing:border-box} html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{color:inherit;text-decoration:none} img{max-width:100%;display:block}
+    .container{width:min(1160px,calc(100% - 40px));margin:auto}
+    .topbar{background:var(--forest);color:#e9f2e9;font-size:.82rem;padding:9px 0}
+    .topbar .container{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(20,60,40,.08)}
+    nav{height:78px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.03em;color:var(--forest)}
+    .logo-placeholder{width:46px;height:46px;border:1.5px dashed #78a58a;border-radius:14px;display:grid;place-items:center;color:var(--green);font-size:.65rem;text-align:center;line-height:1.1;background:#f3f8f2}
+    .brand small{display:block;font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted);font-weight:700}
+    .navlinks{display:flex;align-items:center;gap:27px;font-size:.91rem;font-weight:650;color:#3e5146}
+    .navlinks a:hover{color:var(--green)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;background:var(--green);color:#fff;font-weight:750;border:1px solid var(--green);transition:.2s}
+    .btn:hover{background:var(--forest);transform:translateY(-1px)}
+    .btn.outline{background:transparent;color:var(--forest);border-color:#b9cbbd}
+    .menu-btn{display:none;border:0;background:none;font-size:1.6rem;color:var(--forest)}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(105deg,rgba(9,39,25,.92),rgba(15,59,38,.72)),url('https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=2000&q=85') center/cover;color:#fff}
+    .hero:after{content:"";position:absolute;width:500px;height:500px;border:1px solid rgba(255,255,255,.16);border-radius:50%;right:-150px;top:-180px;box-shadow:0 0 0 55px rgba(255,255,255,.035),0 0 0 110px rgba(255,255,255,.025)}
+    .hero-inner{position:relative;z-index:1;min-height:620px;display:flex;align-items:center;padding:90px 0}
+    .hero-copy{max-width:720px}
+    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--lime);font-size:.78rem;text-transform:uppercase;letter-spacing:.16em;font-weight:800}
+    .eyebrow:before{content:"";width:28px;height:2px;background:var(--lime)}
+    h1{font-size:clamp(2.8rem,6vw,5.5rem);line-height:1.02;letter-spacing:-.065em;margin:22px 0}
+    h1 span{color:var(--lime)}
+    .hero p{font-size:1.15rem;color:#e4eee5;max-width:610px;margin:0 0 30px}
+    .hero-actions{display:flex;gap:13px;flex-wrap:wrap}
+    .hero .btn{background:var(--lime);border-color:var(--lime);color:var(--forest)}
+    .hero .btn.outline{background:transparent;border-color:rgba(255,255,255,.55);color:#fff}
+    .hero-note{margin-top:55px;display:flex;align-items:center;gap:14px;color:#d8e5da;font-size:.88rem}
+    .dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 6px rgba(199,223,117,.15)}
+    section{padding:94px 0}
+    .section-head{max-width:700px;margin-bottom:42px}
+    .kicker{color:var(--green);font-size:.76rem;text-transform:uppercase;letter-spacing:.16em;font-weight:850}
+    h2{font-size:clamp(2rem,4vw,3.4rem);line-height:1.1;letter-spacing:-.05em;margin:12px 0 16px;color:var(--forest)}
+    .section-head p,.lead{font-size:1.06rem;color:var(--muted);margin:0}
+    .intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .photo-stack{position:relative;padding:0 30px 30px 0}
+    .photo-stack img{width:100%;height:440px;object-fit:cover;border-radius:22px;box-shadow:var(--shadow)}
+    .photo-tag{position:absolute;right:0;bottom:0;background:var(--lime);color:var(--forest);padding:20px 24px;border-radius:16px;font-weight:800;max-width:220px;box-shadow:var(--shadow)}
+    .checklist{display:grid;gap:16px;margin:28px 0}
+    .check{display:flex;gap:13px;align-items:flex-start}
+    .check-icon{flex:0 0 27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#eaf2e8;color:var(--green);font-weight:900}
+    .check strong{display:block;color:var(--forest);margin-bottom:2px}
+    .check span{color:var(--muted);font-size:.94rem}
+    .focus{background:var(--cream)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+    .card{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:.25s}
+    .card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
+    .card img{height:210px;width:100%;object-fit:cover}
+    .card-body{padding:24px}
+    .card-no{font-size:.73rem;letter-spacing:.13em;color:var(--green);font-weight:850}
+    h3{color:var(--forest);font-size:1.25rem;letter-spacing:-.025em;margin:8px 0}
+    .card p{color:var(--muted);font-size:.94rem;margin:0}
+    .project{display:grid;grid-template-columns:1.05fr .95fr;background:var(--forest);border-radius:26px;overflow:hidden;color:#fff}
+    .project img{height:100%;min-height:390px;object-fit:cover}
+    .project-copy{padding:clamp(28px,5vw,58px);align-self:center}
+    .project-copy .kicker{color:var(--lime)}
+    .project-copy h2{color:#fff}
+    .project-copy p{color:#d7e4da}
+    .project-copy .btn{margin-top:14px;background:var(--lime);color:var(--forest);border-color:var(--lime)}
+    .values{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+    .value{padding:25px 20px;border:1px solid var(--line);border-radius:17px}
+    .value b{font-size:1.05rem;color:var(--forest);display:block;margin:12px 0 5px}
+    .value p{font-size:.9rem;color:var(--muted);margin:0}
+    .value-icon{font-size:1.5rem}
+    .cta{background:#eaf1e8;text-align:center}
+    .cta .section-head{margin:0 auto 25px}
+    .cta-actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+    footer{background:#0d2d20;color:#d9e6dc;padding:55px 0 25px}
+    .footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:50px;padding-bottom:40px}
+    footer h3{color:#fff;font-size:1rem}
+    footer p,footer a{color:#b9cbbd;font-size:.9rem}
+    footer a:hover{color:var(--lime)}
+    .footer-links{display:grid;gap:9px}
+    .copyright{border-top:1px solid rgba(255,255,255,.14);padding-top:20px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;color:#9eb5a5;font-size:.8rem}
+    .notice{font-size:.8rem;color:#8da394;margin-top:12px}
+    @media(max-width:850px){.navlinks{display:none;position:absolute;top:78px;left:0;right:0;background:#fff;padding:22px 25px 28px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.menu-btn{display:block}.nav-cta{display:none}.intro-grid,.project{grid-template-columns:1fr}.photo-stack img{height:340px}.project img{min-height:270px;max-height:330px}.cards{grid-template-columns:1fr 1fr}.values{grid-template-columns:1fr 1fr}}
+    @media(max-width:560px){.container{width:min(100% - 30px,1160px)}.hero-inner{min-height:570px;padding:75px 0}.hero p{font-size:1rem}section{padding:70px 0}.cards{grid-template-columns:1fr}.values{grid-template-columns:1fr 1fr}.footer-grid{grid-template-columns:1fr;gap:25px}.photo-stack img{height:290px}.topbar .container{font-size:.74rem}}
+  </style>
+</head>
+<body>
+  <div class="topbar"><div class="container"><span>Community-led climate action in Burundi</span><span>Local action. Lasting impact.</span></div></div>
+  <header>
+    <nav class="container">
+      <a class="brand" href="#home" aria-label="Greening Burundi Together home">
+        <span class="logo-placeholder">OFFICIAL<br>LOGO</span>
+        <span>GREENING BURUNDI<small>TOGETHER · GBTo</small></span>
+      </a>
+      <button class="menu-btn" aria-label="Open menu" onclick="document.querySelector('.navlinks').classList.toggle('open')">☰</button>
+      <div class="navlinks">
+        <a href="#about">About</a><a href="#focus">Our Focus</a><a href="#activities">Activities</a><a href="#activities">Activities</a><a href="#projects">Initiatives</a><a href="#values">Our Values</a><a href="#contact">Contact</a>
+      </div>
+      <a class="btn nav-cta" href="#contact">Get Involved</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">Greening Burundi Together</div>
+          <h1>A greener future.<br><span>Built together.</span></h1>
+          <p>We bring people and communities together to advance climate action, protect the environment and support sustainable development in Burundi.</p>
+          <div class="hero-actions"><a class="btn" href="#about">Discover GBTo</a><a class="btn outline" href="#contact">Work with us</a></div>
+          <div class="hero-note"><span class="dot"></span> Rooted in communities. Connected to a global climate movement.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container intro-grid">
+        <div class="photo-stack">
+          <img src="https://images.unsplash.com/photo-1513836279014-a89f7a76ae86?auto=format&fit=crop&w=1100&q=85" alt="Sunlight through a green forest">
+          <div class="photo-tag">Local communities are at the heart of lasting change.</div>
+        </div>
+        <div>
+          <div class="kicker">Who we are</div>
+          <h2>Working together for people and the planet.</h2>
+          <p class="lead">Greening Burundi Together (GBTo) is a Burundi-based community initiative focused on environmental protection, climate action and sustainable development.</p>
+          <div class="checklist">
+            <div class="check"><div class="check-icon">✓</div><div><strong>Community engagement</strong><span>Encouraging people, especially young people, to take part in local solutions.</span></div></div>
+            <div class="check"><div class="check-icon">✓</div><div><strong>Practical climate action</strong><span>Supporting ideas and initiatives that respond to environmental challenges.</span></div></div>
+            <div class="check"><div class="check-icon">✓</div><div><strong>Partnership and collaboration</strong><span>Connecting communities, institutions and partners to work towards shared goals.</span></div></div>
+          </div>
+          <a class="btn" href="#focus">Explore our work</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="focus" id="focus">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Our areas of focus</div><h2>Turning shared ambition into local action.</h2><p>We focus on practical pathways that can strengthen communities while contributing to a healthier environment.</p></div>
+        <div class="cards">
+          <article class="card"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85" alt="Green agricultural fields"><div class="card-body"><div class="card-no">01 / LAND & FOOD</div><h3>Sustainable agriculture</h3><p>Promoting environmentally responsible agriculture, resilient livelihoods and care for natural resources.</p></div></article>
+          <article class="card"><img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?auto=format&fit=crop&w=900&q=85" alt="Recycling and waste sorting"><div class="card-body"><div class="card-no">02 / CLEAN COMMUNITIES</div><h3>Waste management</h3><p>Supporting community awareness and locally grounded approaches to cleaner, healthier settlements.</p></div></article>
+          <article class="card"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="Solar panels under the sun"><div class="card-body"><div class="card-no">03 / CLEAN ENERGY</div><h3>Renewable energy</h3><p>Encouraging access to clean energy solutions and climate-friendly infrastructure.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="activities">
+      <div class="container">
+        <div class="section-head"><div class="kicker">GBTo in action</div><h2>Community activities in Burundi.</h2><p>Snapshots shared by the GBTo team, showing people coming together and engaging with local environmental challenges.</p></div>
+        <div class="cards">
+          <article class="card"><img src="images/gbto-community-team.jpg" alt="GBTo community team members gathered during an activity in Burundi"><div class="card-body"><div class="card-no">COMMUNITY ENGAGEMENT</div><h3>Working together</h3><p>Team members and community participants coming together during a GBTo activity.</p></div></article>
+          <article class="card"><img src="images/gbto-community-field-visit.jpg" alt="GBTo Burundi team engaging with community members at a waste site"><div class="card-body"><div class="card-no">FIELD ENGAGEMENT</div><h3>Learning from the community</h3><p>A field activity focused on understanding local waste-management and environmental challenges.</p></div></article>
+          <article class="card"><img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=900&q=85" alt="Green agricultural fields"><div class="card-body"><div class="card-no">SUSTAINABLE DEVELOPMENT</div><h3>Building local solutions</h3><p>Working towards practical approaches that support resilient communities and a healthier environment.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="project">
+          <img src="images/gbto-community-field-visit.jpg" alt="Waste sorting and recycling materials">
+          <div class="project-copy"><div class="kicker">Community initiative</div><h2>Cleaner neighbourhoods start with community action.</h2><p>GBTo has been engaging around community-based solid waste management, including the Buterere area. The ambition is to bring local stakeholders together to develop practical, inclusive solutions.</p><a class="btn" href="#contact">Connect with GBTo</a></div>
+        </div>
+        <p class="notice">Project description is intentionally presented as an area of engagement, not as a claim that implementation has been completed.</p>
+      </div>
+    </section>
+
+    <section id="values">
+      <div class="container">
+        <div class="section-head"><div class="kicker">What guides us</div><h2>Our values shape our approach.</h2><p>Meaningful environmental progress is built through trust, participation and shared responsibility.</p></div>
+        <div class="values">
+          <div class="value"><div class="value-icon">🌱</div><b>Sustainability</b><p>Thinking beyond today and protecting resources for future generations.</p></div>
+          <div class="value"><div class="value-icon">🤝</div><b>Collaboration</b><p>Building partnerships and making space for different voices.</p></div>
+          <div class="value"><div class="value-icon">🌍</div><b>Local ownership</b><p>Putting communities at the centre of solutions that affect them.</p></div>
+          <div class="value"><div class="value-icon">💡</div><b>Innovation</b><p>Learning, sharing ideas and finding practical ways forward.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="container">
+        <div class="section-head"><div class="kicker">Be part of the change</div><h2>Let’s make a difference, together.</h2><p>Are you a community member, young changemaker, institution or potential partner? We would be glad to hear from you.</p></div>
+        <div class="cta-actions"><a class="btn" href="mailto:YOUR-EMAIL@example.org?subject=Connecting%20with%20Greening%20Burundi%20Together">Email GBTo</a><a class="btn outline" href="#home">Back to top ↑</a></div>
+        <p class="notice">Contact details and social media links will be added once confirmed.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div><div class="brand" style="color:#fff"><span class="logo-placeholder">OFFICIAL<br>LOGO</span><span style="color:#fff">GREENING BURUNDI<small style="color:#b9cbbd">TOGETHER · GBTo</small></span></div><p>Community-led climate action and sustainable development in Burundi.</p></div>
+        <div><h3>Explore</h3><div class="footer-links"><a href="#about">About GBTo</a><a href="#focus">Our Focus</a><a href="#activities">Activities</a><a href="#activities">Activities</a><a href="#projects">Initiatives</a><a href="#values">Our Values</a></div></div>
+        <div><h3>Connect</h3><div class="footer-links"><a href="#contact">Contact the team</a><a href="#contact">Partnership opportunities</a></div></div>
+      </div>
+      <div class="copyright"><span>© <span id="year"></span> Greening Burundi Together. All rights reserved.</span><span>Growing a greener future, together.</span></div>
+    </div>
+  </footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();document.querySelectorAll('.navlinks a').forEach(a=>a.addEventListener('click',()=>document.querySelector('.navlinks').classList.remove('open')));</script>
+</body>
+</html>
